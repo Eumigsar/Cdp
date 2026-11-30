@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cor de Pitanga | Papelaria Personalizada &amp; Afetiva</title>
+  <meta name="description" content="Planners, agendas, cadernos, convites, kits personalizados e papelaria corporativa feita sob medida." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --pitanga: #D93848;
+      --pitanga-dark: #B52736;
+      --pitanga-soft: #FCECEF;
+      --coral: #F26A5A;
+      --rose: #F7D6DA;
+      --sage: #4D7C5D;
+      --sage-soft: #E8F1EB;
+      --cream: #FBF7F2;
+      --offwhite: #FFFDFB;
+      --text: #2B211E;
+      --muted: #6B5B56;
+      --border: #EADFD5;
+      --border-strong: #DBC9BA;
+      --shadow-sm: 0 4px 14px rgba(43, 33, 30, 0.05);
+      --shadow-md: 0 12px 30px rgba(43, 33, 30, 0.08);
+      --shadow-lg: 0 20px 48px rgba(43, 33, 30, 0.16);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --pill: 999px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .serif { font-family: 'Fraunces', Georgia, serif; line-height: 1.2; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 18px; }
+
+    /* Botões */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: var(--pill); font-weight: 600; font-size: 0.92rem;
+      border: 1px solid transparent; cursor: pointer; transition: 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--pitanga); color: #fff; box-shadow: 0 8px 20px rgba(217, 56, 72, 0.24); }
+    .btn-primary:hover { background: var(--pitanga-dark); }
+    .btn-outline { background: var(--offwhite); border-color: var(--border-strong); color: var(--text); }
+    .btn-outline:hover { border-color: var(--pitanga); color: var(--pitanga); }
+    .btn-sm { padding: 8px 14px; font-size: 0.84rem; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--pitanga-soft); color: var(--pitanga-dark);
+      padding: 6px 14px; border-radius: var(--pill); font-size: 0.78rem; font-weight: 700;
+    }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 90;
+      background: rgba(255, 253, 251, 0.94); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--pitanga), var(--coral));
+      color: #fff; display: grid; place-items: center; font-weight: 700;
+      box-shadow: 0 6px 14px rgba(217, 56, 72, 0.26);
+    }
+    .brand strong { display: block; font-family: 'Fraunces', serif; font-size: 1.18rem; line-height: 1.1; }
+    .brand small { display: block; font-size: 0.72rem; color: var(--muted); }
+
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 0.92rem; font-weight: 600; color: var(--muted); }
+    .nav-links a:hover { color: var(--pitanga); }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-btn {
+      position: relative; width: 42px; height: 42px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--offwhite);
+      display: grid; place-items: center; cursor: pointer;
+    }
+    .icon-btn:hover { border-color: var(--pitanga); color: var(--pitanga); background: var(--pitanga-soft); }
+    .badge-count {
+      position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px;
+      border-radius: var(--pill); background: var(--pitanga); color: #fff;
+      font-size: 0.72rem; font-weight: 700; display: grid; place-items: center;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 52px;
+      background: radial-gradient(circle at top right, #FCECEF 0%, #FBF7F2 58%, #E8F1EB 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3.1rem); margin: 14px 0 16px; }
+    .hero h1 span { color: var(--pitanga); font-style: italic; }
+    .hero p { color: var(--muted); font-size: 1.02rem; margin-bottom: 24px; max-width: 540px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+    .hero-meta strong { display: block; font-size: 1rem; }
+    .hero-meta span { font-size: 0.82rem; color: var(--muted); }
+
+    .hero-card {
+      background: var(--offwhite); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 16px; box-shadow: var(--shadow-md); position: relative;
+    }
+    .hero-card img { width: 100%; height: 370px; object-fit: cover; border-radius: 18px; }
+    .hero-float {
+      position: absolute; bottom: 26px; left: 26px; right: 26px;
+      background: rgba(255, 253, 251, 0.95); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+
+    /* Layout Catálogo + Sidebar */
+    .section { padding: 52px 0; }
+    .catalog-layout { display: grid; grid-template-columns: 270px 1fr; gap: 26px; align-items: start; margin-top: 24px; }
+
+    .sidebar {
+      background: var(--offwhite); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 18px; box-shadow: var(--shadow-sm); position: sticky; top: 92px;
+    }
+    .sidebar h3 { font-size: 1.12rem; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .cat-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+    .cat-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 12px; border-radius: var(--radius-sm); border: none; background: transparent;
+      text-align: left; font-size: 0.88rem; font-weight: 500; cursor: pointer; transition: 0.2s;
+    }
+    .cat-btn:hover { background: var(--pitanga-soft); color: var(--pitanga-dark); }
+    .cat-btn.active { background: var(--pitanga); color: #fff; font-weight: 600; }
+    .cat-count { font-size: 0.74rem; padding: 2px 8px; border-radius: var(--pill); background: rgba(43, 33, 30, 0.08); }
+    .cat-btn.active .cat-count { background: rgba(255, 255, 255, 0.24); color: #fff; }
+
+    /* Barra de Ferramentas */
+    .toolbar {
+      background: var(--offwhite); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 14px; margin-bottom: 20px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    }
+    .input, .select, .textarea {
+      padding: 10px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong);
+      background: #fff; font-size: 0.9rem; outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--pitanga); }
+
+    /* Cards de Produtos */
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--offwhite); border: 1px solid var(--border); border-radius: var(--radius-md);
+      overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; transition: 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .card-media { position: relative; aspect-ratio: 4 / 3.3; background: var(--pitanga-soft); overflow: hidden; }
+    .card-media img { width: 100%; height: 100%; object-fit: cover; }
+    .card-badges { position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
+    .tag { padding: 3px 10px; border-radius: var(--pill); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; }
+    .tag-new { background: var(--sage); color: #fff; }
+    .tag-promo { background: var(--pitanga); color: #fff; }
+    .tag-best { background: var(--offwhite); color: var(--text); border: 1px solid var(--border); }
+
+    .card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
+    .card-cat { font-size: 0.74rem; font-weight: 700; color: var(--sage); text-transform: uppercase; margin-bottom: 4px; }
+    .card-title { font-size: 1.08rem; margin-bottom: 6px; }
+    .card-desc { font-size: 0.86rem; color: var(--muted); margin-bottom: 12px; flex: 1; }
+    .card-pill {
+      display: inline-block; font-size: 0.74rem; font-weight: 600; color: var(--pitanga-dark);
+      background: var(--pitanga-soft); padding: 3px 10px; border-radius: var(--pill); margin-bottom: 12px; width: fit-content;
+    }
+    .card-price { font-size: 1.2rem; font-weight: 700; margin-bottom: 12px; }
+    .card-old { font-size: 0.84rem; color: var(--muted); text-decoration: line-through; margin-left: 6px; font-weight: 400; }
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    /* Modal e Drawers */
+    .backdrop {
+      position: fixed; inset: 0; background: rgba(43, 33, 30, 0.55); backdrop-filter: blur(3px);
+      z-index: 200; display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .backdrop.open { display: flex; }
+    .backdrop.drawer-right { justify-content: flex-end; padding: 0; }
+    .backdrop.drawer-left { justify-content: flex-start; padding: 0; }
+
+    .modal-box {
+      background: var(--offwhite); border-radius: var(--radius-lg); max-width: 860px; width: 100%;
+      max-height: 90vh; overflow-y: auto; padding: 24px; position: relative; box-shadow: var(--shadow-lg);
+    }
+    .drawer-box {
+      width: 100%; max-width: 420px; height: 100%; background: var(--offwhite);
+      display: flex; flex-direction: column; box-shadow: var(--shadow-lg);
+    }
+    .drawer-head { padding: 18px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .drawer-body { padding: 18px 20px; flex: 1; overflow-y: auto; }
+    .drawer-foot { padding: 16px 20px; border-top: 1px solid var(--border); background: var(--cream); }
+
+    .detail-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px; align-items: start; }
+    .opt-group { margin-top: 14px; }
+    .opt-group label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 6px; }
+    .pills-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .opt-pill {
+      padding: 6px 13px; border-radius: var(--pill); border: 1px solid var(--border-strong);
+      background: #fff; font-size: 0.83rem; cursor: pointer;
+    }
+    .opt-pill.active { background: var(--pitanga-soft); border-color: var(--pitanga); color: var(--pitanga-dark); font-weight: 700; }
+
+    .qty-box { display: inline-flex; align-items: center; border: 1px solid var(--border-strong); border-radius: var(--pill); background: #fff; }
+    .qty-box button { width: 32px; height: 32px; border: none; background: transparent; font-weight: 700; cursor: pointer; }
+    .qty-box span { min-width: 28px; text-align: center; font-weight: 700; font-size: 0.9rem; }
+
+    .cart-row { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .cart-row img { width: 64px; height: 64px; border-radius: var(--radius-sm); object-fit: cover; flex-shrink: 0; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 300;
+      background: var(--text); color: #fff; padding: 12px 18px; border-radius: var(--radius-md);
+      font-size: 0.9rem; box-shadow: var(--shadow-lg); display: none;
+    }
+    .toast.show { display: block; }
+
+    /* Footer */
+    footer { background: #2B211E; color: #F4ECE4; padding: 48px 0 26px; margin-top: 48px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; padding-bottom: 28px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .footer-grid h4 { color: #fff; margin-bottom: 12px; font-size: 1.05rem; }
+    .footer-grid p, .footer-grid a { font-size: 0.88rem; color: #D4C7BD; display: block; margin-bottom: 6px; }
+    .footer-grid a:hover { color: var(--coral); }
+
+    .mobile-only { display: none; }
+
+    @media (max-width: 880px) {
+      .desktop-only { display: none !important; }
+      .mobile-only { display: inline-flex; }
+      .hero-grid, .detail-grid { grid-template-columns: 1fr; }
+      .hero-card img { height: 280px; }
+      .catalog-layout { grid-template-columns: 1fr; }
+      .catalog-layout > .sidebar { display: none; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABEÇALHO -->
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <div class="brand-icon">CP</div>
+        <div>
+          <strong>Cor de Pitanga</strong>
+          <small>Papelaria Personalizada &amp; Afetiva</small>
+        </div>
+      </a>
+
+      <nav class="nav-links desktop-only">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#como-funciona">Como Encomendar</a>
+        <a href="#sobre">Sobre a Marca</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-outline btn-sm mobile-only" onclick="openMobileCats()">
+          Categorias
+        </button>
+
+        <button type="button" class="icon-btn" onclick="openCart()" aria-label="Abrir carrinho">
+          🛍️
+          <span class="badge-count" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- BANNER PRINCIPAL -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">✨ Papelaria criativa &amp; feita com alma baiana</span>
+        <h1>Organize seus sonhos com a delicadeza da <span>Cor de Pitanga</span>.</h1>
+        <p>
+          Planners, agendas, cadernos, convites e kits corporativos produzidos artesanalmente sob encomenda em Salvador. Cada peça nasce com a sua identidade, suas cores e seu nome.
+        </p>
+        <div class="hero-btns">
+          <a href="#catalogo" class="btn btn-primary">Explorar Catálogo</a>
+          <button type="button" class="btn btn-outline" onclick="openCart()">Ver Meu Pedido</button>
+        </div>
+        <div class="hero-meta">
+          <div><strong>100% Personalizado</strong><span>Capas, nomes e miolos adaptados</span></div>
+          <div><strong>Acabamento Artesanal</strong><span>Papéis de alta gramatura</span></div>
+          <div><strong>Salvador • BA</strong><span>Encomendas &amp; @lojaafrocentrados</span></div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=900&q=80" alt="Planners e cadernos Cor de Pitanga" />
+        <div class="hero-float">
+          <div>
+            <strong style="display:block;font-size:0.92rem;">Coleção Pitanga Botânica</strong>
+            <span style="font-size:0.8rem;color:var(--muted);">Planners, cadernos e kits sob medida</span>
+          </div>
+          <a href="#catalogo" class="btn btn-primary btn-sm">Personalizar</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO INTERATIVO COM SIDEBAR -->
+  <section class="section" id="catalogo">
+    <div class="container">
+      <span class="eyebrow">Catálogo Interativo</span>
+      <h2 style="font-size:clamp(1.7rem,3vw,2.3rem);margin:8px 0 6px;" id="activeCatTitle">Todos os produtos</h2>
+      <p style="color:var(--muted);font-size:0.94rem;" id="activeCatDesc">Navegue pelas categorias, personalize cada item e envie seu orçamento pelo WhatsApp.</p>
+
+      <div class="catalog-layout">
+        <!-- Sidebar Desktop -->
+        <aside class="sidebar">
+          <h3>Categorias</h3>
+          <ul class="cat-list" id="desktopCatList"></ul>
+        </aside>
+
+        <div>
+          <!-- Busca, Faixa de Preço e Ordenação -->
+          <div class="toolbar">
+            <input type="text" id="searchInput" class="input" style="flex:1;min-width:210px;" placeholder="Buscar planner, agenda, kit, convite..." oninput="renderProducts()" />
+
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <select id="priceFilter" class="select" onchange="renderProducts()">
+                <option value="todos">Preço: Todos</option>
+                <option value="ate-60">Até R$ 60,00</option>
+                <option value="60-100">R$ 60,00 a R$ 100,00</option>
+                <option value="acima-100">Acima de R$ 100,00</option>
+              </select>
+
+              <select id="sortSelect" class="select
